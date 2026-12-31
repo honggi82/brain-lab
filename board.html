@@ -1,28 +1,32 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-hig>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var t;try{t=localStorage.getItem('brainlab-theme')}catch(e){}if(t?t==='light':matchMedia('(prefers-color-scheme:light)').matches)document.documentElement.setAttribute('data-theme','light')})()</script>
 <title>게시판 — BRAIN Lab.</title>
 <meta name="description" content="뇌 및 인공지능 연구실 게시판 — 공지사항, 연구실 소식, 논문·수상 소식.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v=20260831-equipment">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/refine.css?v=20260924-refine2">
+<link rel="stylesheet" href="assets/css/hig.css?v=20261231-hig">
 </head>
 <body class="has-neural">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<canvas id="neural" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="BRAIN Lab. 홈">
     <img class="brand__logo-img brand__logo-img--dark" src="assets/img/lab-logo-dark.png" alt="BRAIN Lab. — 뇌 및 인공지능 연구실"><img class="brand__logo-img brand__logo-img--light" src="assets/img/lab-logo-light.png" alt="" aria-hidden="true">
   </a>
   <nav class="nav" id="nav" aria-label="주요 메뉴">
-    <a href="index.html">홈</a><a href="gospel.html">Gospel</a><a href="about.html">연구 분야</a><div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-brain">뇌 탐험<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-brain" role="menu" hidden><a role="menuitem" href="about_brain/">뇌 해부도</a><a role="menuitem" href="fly_brain/">초파리 뇌</a></div></div><a href="professor.html">교수</a><a href="members.html">구성원</a><a href="projects.html">프로젝트</a><a href="equipment.html">장비</a><a href="publications.html">논문</a><a href="photos.html">갤러리</a><a href="board.html" class="is-active">게시판</a>
+    <a href="index.html">홈</a>
+    <a href="gospel.html">Gospel</a>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-research">연구<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-research" hidden><a href="about.html">연구 분야</a><a href="projects.html">프로젝트</a><a href="equipment.html">장비</a></div></div>
+    <a href="publications.html">논문</a>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-people">사람<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-people" hidden><a href="professor.html">교수</a><a href="members.html">구성원</a></div></div>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn is-active" aria-expanded="false" aria-controls="nav-menu-news">소식<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-news" hidden><a href="board.html" class="is-active" aria-current="page">게시판</a><a href="photos.html">갤러리</a></div></div>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-brain">뇌 탐험<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-brain" hidden><a href="about_brain/">뇌 해부도</a><a href="fly_brain/">초파리 뇌</a></div></div>
   </nav>
   <div class="header-tools">
     <button class="icon-btn" data-theme-toggle aria-label="라이트/다크 전환">
@@ -159,7 +163,7 @@
 </main>
 
 <footer data-footer></footer>
-<script src="assets/js/site.js?v=20260924-refine"></script>
+<script src="assets/js/site.js?v=20261231-hig"></script>
 <script src="assets/js/footer.js?v=20260831-equipment"></script>
 </body>
 </html>

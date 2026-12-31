@@ -95,3 +95,7 @@ FlyConnectomeSim은 Mert Cobanov의 [fly-connectome-template](https://github.com
 ## 프로젝트 페이지 3D 점 뇌
 
 `projects.html` 상단의 회전하는 점 뇌는 `assets/data/brain-points.bin`(뇌 해부도의 실제 3D 모델 `about_brain/models/brain.glb`에서 대뇌 피질·소뇌·뇌간 표면을 52,000개 점으로 샘플링)을 `assets/js/brain3d.js`가 불러와 그립니다. 점 자료를 다시 만들려면 `pip install DracoPy numpy` 후 `python assets/data/build-brain-points.py`를 실행하세요. 모델 출처는 CC BY-SA 4.0이므로 페이지 하단의 출처 표기를 유지해야 합니다.
+
+## 디자인 기준 (Apple HIG)
+
+`assets/css/hig.css`가 가장 마지막에 불러오는 디자인 층입니다. 글꼴 1종(Pretendard), 본문 17px, 보조 글자 13px 이상, 강조색 1개, 누르는 영역 44px을 기준으로 합니다. 각 페이지의 `<html data-hig>` 속성이 있어야 적용됩니다. 색은 파일 위쪽의 `--tint`와 배경 변수에서 바꿉니다. 저장된 선택이 없으면 기기의 라이트/다크 설정을 따릅니다.

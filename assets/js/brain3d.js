@@ -167,6 +167,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
 
     var mat = new THREE.ShaderMaterial({
       uniforms: {
+        uInk: { value: 1 },
         uExplode: { value: 0 }, uSize: { value: 9.0 * DPR }, uTex: { value: tex }, uDim: { value: 0 },
         uLight: { value: new THREE.Vector3(-0.45, 0.6, 0.66).normalize() }
       },
@@ -189,10 +190,18 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.m
         '  gl_PointSize = uSize * (1.0 / -mv.z);' +
         '  gl_Position = projectionMatrix * mv; }',
       fragmentShader:
-        'uniform sampler2D uTex; uniform float uDim; varying vec3 vColor; varying float vA;' +
+        'uniform sampler2D uTex; uniform float uDim; uniform float uInk; varying vec3 vColor; varying float vA;' +
         'void main(){ vec4 t = texture2D(uTex, gl_PointCoord); if(t.a < 0.02) discard;' +
-        'gl_FragColor = vec4(vColor * (1.0 - uDim*0.6), t.a * vA); }'
+        'gl_FragColor = vec4(vColor * uInk * (1.0 - uDim*0.6), t.a * mix(1.0, vA, step(0.99, uInk))); }'
     });
+    // additive points vanish on a white page, so light mode draws darker, opaque ones
+    function matchTheme() {
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      mat.uniforms.uInk.value = light ? 0.6 : 1;
+    }
+    matchTheme();
+    new MutationObserver(matchTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     var points = new THREE.Points(geo, mat);
     points.position.x = 0.35;                 // sit centre-right, copy on the left

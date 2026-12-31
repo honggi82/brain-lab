@@ -108,12 +108,16 @@
     if (!list) return;
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('.filterbtn'); if (!b) return;
-      $$('.filterbtn', bar).forEach(function (x) { x.classList.remove('is-active'); });
-      b.classList.add('is-active');
+      $$('.filterbtn', bar).forEach(function (x) {
+        x.classList.toggle('is-active', x === b);
+        x.setAttribute('aria-pressed', String(x === b));
+      });
       var f = b.getAttribute('data-filter');
       $$('.pub', list).forEach(function (p) {
         p.classList.toggle('hide', f !== 'all' && p.getAttribute('data-cat') !== f);
       });
+      // drop the heading of a year that has no paper left to show
+      $$('.pubyear', list).forEach(function (y) { y.hidden = !$('.pub:not(.hide)', y); });
     });
   });
 
@@ -173,14 +177,10 @@
                base: gallery ? 1.12 : 1.14,
                range: gallery ? 0.46 : 0.18 };   // gallery zooms 1.12→1.58 (dynamic)
     }).filter(function (s) { return s.img; });
-    // explicit parallax elements + auto-parallax for card-like elements everywhere
+    // only elements that ask for it move; cards stay still so text is easy to read
     var explicit = $$('[data-parallax]');
-    var autoSel = $$('.card, .person, .post, .pstep, .stat').filter(function (el) {
-      return !el.hasAttribute('data-parallax') && !el.closest('[data-parallax]');
-    });
     var moves = [];
     explicit.forEach(function (el, i) { moves.push(mk(el, parseFloat(el.getAttribute('data-parallax')) || 0.06)); });
-    autoSel.forEach(function (el, i) { moves.push(mk(el, 0.03 + (i % 4) * 0.018)); });  // staggered depth
     function mk(el, factor) { el.style.transitionProperty = 'opacity'; el.style.willChange = 'transform';
       return { el: el, cur: 0, tgt: 0, factor: factor }; }
     if (!pans.length && !moves.length) return;
@@ -305,7 +305,7 @@
 
 (function loadLanguageModule() {
   var script = document.createElement('script');
-  script.src = new URL('i18n.js?v=20261231-equipment', document.currentScript.src).href;
+  script.src = new URL('i18n.js?v=20261231-hig', document.currentScript.src).href;
   script.defer = true;
   document.head.appendChild(script);
 })();

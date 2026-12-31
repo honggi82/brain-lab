@@ -104,6 +104,13 @@ function mountHero(root, config) {
   pin.appendChild(copylayer);
   pin.appendChild(dotsWrap);
   pin.appendChild(hint);
+  var skip = null;
+  if (config.skip && !reduce) {
+    skip = ce('a', 'btn hero__skip');
+    skip.href = config.skip.href;
+    skip.textContent = config.skip.label;
+    pin.appendChild(skip);
+  }
   root.appendChild(pin);
 
   // reduced motion: show a simple readable stack of the first scene
@@ -175,6 +182,7 @@ function mountHero(root, config) {
     var na = (fract > 0.5 && idx + 1 < N) ? idx + 1 : idx;
     if (na !== active) {
       active = na;
+      if (skip) skip.hidden = na === N - 1;   // the last scene has its own buttons
       scenes.forEach(function (s, k) { s._dot.classList.toggle('is-active', k === na); });
       root.style.setProperty('--accent', scenes[na].accent || 'var(--cyan)');
       root.style.setProperty('--accent-2', scenes[na].accent2 || 'var(--violet)');

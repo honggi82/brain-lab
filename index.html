@@ -1,26 +1,24 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-hig>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var t;try{t=localStorage.getItem('brainlab-theme')}catch(e){}if(t?t==='light':matchMedia('(prefers-color-scheme:light)').matches)document.documentElement.setAttribute('data-theme','light')})()</script>
 <title>BRAIN Lab. — 뇌 및 인공지능 연구실 | 조선대학교</title>
 <meta name="description" content="조선대학교 뇌 및 인공지능 연구실(BRAIN Lab.). 뇌-컴퓨터 인터페이스(BCI), 인공지능, 뇌 메커니즘을 연구하며 사람에게 도움이 되는 선한 기술을 만듭니다.">
 <meta name="author" content="Hong Gi Yeom (염홍기)">
 <meta property="og:title" content="BRAIN Lab. — 뇌 및 인공지능 연구실">
 <meta property="og:description" content="뇌-컴퓨터 인터페이스, 인공지능, 뇌 메커니즘 · 조선대학교 염홍기 교수 연구실">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css?v=20260831-equipment">
 <link rel="stylesheet" href="assets/css/hero.css?v=20260821-home-handoff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/refine.css?v=20260924-refine2">
+<link rel="stylesheet" href="assets/css/hig.css?v=20261231-hig">
 </head>
 <body class="has-neural">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<canvas id="neural" aria-hidden="true"></canvas>
 
 <!-- ===================== HEADER ===================== -->
 <header class="site-header">
@@ -28,7 +26,13 @@
     <img class="brand__logo-img brand__logo-img--dark" src="assets/img/lab-logo-dark.png" alt="BRAIN Lab. — 뇌 및 인공지능 연구실"><img class="brand__logo-img brand__logo-img--light" src="assets/img/lab-logo-light.png" alt="" aria-hidden="true">
   </a>
   <nav class="nav" id="nav" aria-label="주요 메뉴">
-    <a href="index.html" class="is-active">홈</a><a href="gospel.html">Gospel</a><a href="about.html">연구 분야</a><div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-brain">뇌 탐험<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-brain" role="menu" hidden><a role="menuitem" href="about_brain/">뇌 해부도</a><a role="menuitem" href="fly_brain/">초파리 뇌</a></div></div><a href="professor.html">교수</a><a href="members.html">구성원</a><a href="projects.html">프로젝트</a><a href="equipment.html">장비</a><a href="publications.html">논문</a><a href="photos.html">갤러리</a><a href="board.html">게시판</a>
+    <a href="index.html" class="is-active" aria-current="page">홈</a>
+    <a href="gospel.html">Gospel</a>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-research">연구<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-research" hidden><a href="about.html">연구 분야</a><a href="projects.html">프로젝트</a><a href="equipment.html">장비</a></div></div>
+    <a href="publications.html">논문</a>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-people">사람<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-people" hidden><a href="professor.html">교수</a><a href="members.html">구성원</a></div></div>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-news">소식<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-news" hidden><a href="board.html">게시판</a><a href="photos.html">갤러리</a></div></div>
+    <div class="nav-menu" data-nav-menu><button type="button" class="nav-menu__btn" aria-expanded="false" aria-controls="nav-menu-brain">뇌 탐험<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="nav-menu__list" id="nav-menu-brain" hidden><a href="about_brain/">뇌 해부도</a><a href="fly_brain/">초파리 뇌</a></div></div>
   </nav>
   <div class="header-tools">
     <button class="icon-btn" data-theme-toggle aria-label="라이트/다크 전환">
@@ -56,7 +60,7 @@
         <p class="lead">뇌 및 인공지능 연구실(BRAIN Lab.)은 사람에게 도움을 주는 선한 기술을 개발하는 것을 목적으로
           뇌-컴퓨터 인터페이스, 인공지능, 뇌 메커니즘을 연구하고 있습니다.</p>
       </div>
-      <div class="callout reveal" data-d="1" data-parallax="0.05" style="--accent:var(--violet)">
+      <div class="callout reveal" data-d="1" style="--accent:var(--violet)">
         <div class="callout__mark" aria-hidden="true">“</div>
         <p class="lead">우리 연구실은 하나님의 사랑을 실천하는 기독교 정신을 추구합니다. 하지만 크리스천이 아니어도
           연구실에 들어올 수 있으며, 각 개인의 종교를 존중하고 다른 종교로 인한 불이익은 없습니다. 사람들에게 도움이
@@ -77,7 +81,7 @@
         <h2 class="h2">세 개의 축으로 뇌와 지능을 탐구합니다</h2>
       </div>
       <div class="grid areas">
-        <article class="card area reveal" data-d="1" data-parallax="0.05">
+        <article class="card area reveal" data-d="1">
           <div class="card__glow" aria-hidden="true"></div>
           <div class="area__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 001 5 3 3 0 005 2V3z"/><path d="M15 3a3 3 0 013 3 3 3 0 012 5 3 3 0 01-1 5 3 3 0 01-5 2"/><path d="M9 8h2M13 12h2M9 15h3"/></svg></div>
           <span class="area__en">Brain–Computer Interface</span>
@@ -85,7 +89,7 @@
           <p class="muted">뇌파를 측정·분석해 사용자의 의도를 인식하고, 이를 토대로 로봇이나 컴퓨터를 제어합니다.
             움직임 없이 생각만으로 기기를 제어할 수 있어 지체 장애인에게는 절대적으로 필요한 기술이며, 비장애인에게도 매우 유용한 기술입니다.</p>
         </article>
-        <article class="card area reveal" data-d="2" data-parallax="0.12">
+        <article class="card area reveal" data-d="2">
           <div class="card__glow" aria-hidden="true"></div>
           <div class="area__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
           <span class="area__en">Artificial Intelligence</span>
@@ -93,7 +97,7 @@
           <p class="muted">컴퓨터가 스스로 학습하고 결정하여 지능적으로 일을 처리하도록 만드는 기술로, 주로 기계학습 및 딥러닝을 다룹니다.
             새로운 AI 알고리즘의 개발 및 최신 AI 응용을 연구합니다.</p>
         </article>
-        <article class="card area reveal" data-d="3" data-parallax="0.07">
+        <article class="card area reveal" data-d="3">
           <div class="card__glow" aria-hidden="true"></div>
           <div class="area__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18M3 12h18M4.5 7h15M4.5 17h15"/></svg></div>
           <span class="area__en">Brain Mechanism</span>
@@ -143,7 +147,7 @@
         <span class="eyebrow" style="justify-content:center">By the numbers</span>
         <h2 class="h2">연구의 발자취</h2>
       </div>
-      <div class="grid stats reveal" data-d="1" data-parallax="0.05">
+      <div class="grid stats reveal" data-d="1">
         <div class="stat"><span class="stat__num" data-count="24" data-suffix="+">0</span><span class="stat__lb">저널 논문<br>Journal papers</span></div>
         <div class="stat"><span class="stat__num" data-count="14" data-suffix="">0</span><span class="stat__lb">특허 패밀리<br>Patent families</span></div>
         <div class="stat"><span class="stat__num" data-count="43" data-suffix="+">0</span><span class="stat__lb">학술 발표<br>Conference talks</span></div>
@@ -176,7 +180,7 @@
         </div>
       </div>
       <hr class="divline">
-      <div class="grid reveal" data-d="1" data-parallax="0.06" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      <div class="grid reveal" data-d="1" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
         <div class="card"><span class="card__tag">2026 —</span><h3 class="h3" style="margin:12px 0 6px">웰에이징ICT연구소 설립</h3><p class="muted">염홍기 교수님 웰에이징ICT연구소 소장 임명</p></div>
         <div class="card"><span class="card__tag">2025 —</span><h3 class="h3" style="margin:12px 0 6px">국가AI전략위원회</h3><p class="muted">대통령 직속 국가인공지능전략위원회 자문위원</p></div>
         <div class="card"><span class="card__tag">2024 – 2025</span><h3 class="h3" style="margin:12px 0 6px">Univ. of Birmingham</h3><p class="muted">영국 버밍엄대학교 방문교수(Visiting Professor)</p></div>
@@ -193,15 +197,15 @@
         <div class="reveal">
           <span class="eyebrow">Contact</span>
           <h2 class="h2" style="margin-top:14px">선한 연구를, 함께</h2>
-          <p class="lead" style="margin-top:16px">뇌·인공지능 연구에 관심 있는 학생이라면 언제든 편하게 연락 주세요.
-            함께 성장할 연구자를 기다립니다.</p>
+          <p class="lead" style="margin-top:16px">뇌·인공지능 연구에 관심 있는 학생이라면 언제든 편하게 연락 주세요. 저희 연구실은 실력도 중요하지만 인성을 중요하게 생각하며, 함께 성장할 연구자를 기다립니다.</p>
+          <p class="lead" style="margin-top:12px">한국어가 가능한 학생만 받고 있으니, 연락 전에 참고해 주세요.</p>
           <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
             <a class="btn btn--primary" href="mailto:honggi@chosun.ac.kr">이메일 보내기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 6l8 6 8-6"/></svg></a>
             <a class="btn btn--ghost" href="https://scholar.google.co.kr/citations?user=8m64YzIAAAAJ&hl" target="_blank" rel="noopener">Google Scholar</a>
           </div>
         </div>
-        <div class="panel reveal" data-d="1" data-parallax="0.06" style="padding:clamp(24px,3vw,34px)">
+        <div class="panel reveal" data-d="1" style="padding:clamp(24px,3vw,34px)">
           <div class="info-row">
             <span class="info-row__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
             <div><h4>Address</h4><p>광주광역시 동구 필문대로 309<br>조선대학교 IT융합대학 9120호</p></div>
@@ -260,8 +264,8 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20260924-refine"></script>
-<script src="assets/js/hero.js?v=20260821-home-handoff"></script>
-<script src="assets/js/story.js"></script>
+<script src="assets/js/site.js?v=20261231-hig"></script>
+<script src="assets/js/hero.js?v=20261231-hig"></script>
+<script src="assets/js/story.js?v=20261231-hig"></script>
 </body>
 </html>

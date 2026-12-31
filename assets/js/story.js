@@ -4,7 +4,7 @@
   if (!el || typeof window.mountHero !== 'function') return;
 
   window.mountHero(el, {
-    hint: 'SCROLL TO EXPLORE',
+    skip: { href: '#vision', label: '이야기 건너뛰기' },
     video: 'assets/video/homepage-video.mp4',
     scenes: [
       {
@@ -29,7 +29,7 @@
         accent: '#35e0ff', accent2: '#9b8cff', label: '기기 제어',
         eyebrow: 'Control',
         title: '생각으로<br><span class="grad">세상</span>과<br> 소통합니다',
-        body: '예측된 의도가 제어 명령이 되어 6축 로봇팔과 전동휠체어 같은 다양한 전자기기를 제어합입니다.',
+        body: '예측된 의도가 제어 명령이 되어 6축 로봇팔과 전동휠체어 같은 다양한 전자기기를 제어합니다.',
         cta: {
           primary: { href: '#contact', label: '연구실 문의' },
           secondary: { href: 'projects.html', label: '연구 살펴보기' }
