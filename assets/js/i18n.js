@@ -383,7 +383,7 @@
   "한빛사(한국을 빛내는 사람들)에 염홍기 교수님 논문 소개": "Professor Hong Gi Yeom's Paper Featured in BRIC's Hanbit-sa",
   "한빛사에서 보기": "Read the Hanbit-sa Feature",
   "함께 연구하는 사람들": "Meet Our Team",
-  "함께 연구할 학생을 찾습니다": "Join Our Research Team",
+  "함께 선한 연구할 학생을 찾습니다": "Join Us in Research for Good",
   "함께하기": "Join Us",
   "해석 가능한 임베딩 사전 기반 BCI 파운데이션 모델 및 24시간 동작 멀티모달 BCI 에이전트 개발": "Development of a BCI Foundation Model Based on an Interpretable Embedding Dictionary and a Multimodal BCI Agent for 24-Hour Operation",
   "행사": "Events",
