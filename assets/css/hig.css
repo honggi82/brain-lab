@@ -112,5 +112,7 @@ html[data-hig][data-theme=light] .site-header{background:rgba(255,255,255,.88);b
 .modelfig img{display:block;width:100%;height:auto}
 [data-theme=light] .modelfig img{filter:drop-shadow(0 5px 7px rgba(45,45,70,.3))}
 .modelfig--square{aspect-ratio:1}
-[data-hig] .modelfig .procstep__cap{background:none;color:var(--ink);padding-bottom:20px}
+.procstep.modelfig{container-type:inline-size}
+[data-hig] .modelfig .procstep__cap{background:none;color:var(--ink);padding-bottom:20px;font-size:clamp(.875rem,5.6cqi,var(--t-body))}   /* keeps the caption on one line, clear of the figure */
 [data-hig] .modelfig .procstep__cap span{color:var(--ink-soft)}
+@media(max-width:1180px) and (min-width:481px){[data-hig] .procgrid{grid-template-columns:repeat(2,1fr)}}
