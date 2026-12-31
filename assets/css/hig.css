@@ -4,8 +4,8 @@ html[data-hig]{--font-display:"Pretendard Variable","Pretendard",-apple-system,"
   --font-body:var(--font-display);--font-mono:var(--font-display);
   --t-large:clamp(2.25rem,4.6vw,3.5rem);--t1:clamp(1.65rem,2.7vw,2.25rem);--t3:1.25rem;--t-body:1.0625rem;--t-call:.9375rem;--t-foot:.8125rem;
   --accent:var(--tint)!important;--accent-2:var(--tint)!important;--violet:var(--tint);--teal:var(--tint);--amber:var(--tint);--pink:var(--tint);
-  --cyan:var(--tint);--tint:#4fd2f2;--on-tint:#00232e;--fill:rgba(255,255,255,.09);--glow:transparent}
-html[data-hig][data-theme=light]{--tint:#006a8e;--on-tint:#fff;--fill:rgba(12,22,55,.07)}
+  --cyan:var(--tint);--tint:#a8bfe4;--on-tint:#14213a;--fill:rgba(255,255,255,.09);--glow:transparent}
+html[data-hig][data-theme=light]{--tint:#3b5480;--on-tint:#fff;--fill:rgba(12,22,55,.07)}
 html[data-hig]{--bg:#000;--bg-2:#141416;--panel:#1c1c1e;--surface:#1c1c1e;--surface-2:#2c2c2e;--ink:#f5f5f7;--ink-soft:#b8b8bf;--ink-dim:#98989f;--line:rgba(255,255,255,.13);--radius:20px;--radius-lg:26px}
 html[data-hig][data-theme=light]{--bg:#fff;--bg-2:#f5f5f7;--panel:#f5f5f7;--surface:#f5f5f7;--surface-2:#e8e8ed;--ink:#1d1d1f;--ink-soft:#4b4b50;--ink-dim:#66666b;--line:rgba(0,0,0,.12)}
 [data-hig] *{--accent:var(--tint)!important;--accent-2:var(--tint)!important}
@@ -93,8 +93,8 @@ html[data-hig][data-theme=light]{--bg:#fff;--bg-2:#f5f5f7;--panel:#f5f5f7;--surf
 [data-hig] .person__mail{color:var(--ink-dim)}
 [data-hig] .post__cat{background:var(--fill);border:0}
 /* film is always dark, so its copy keeps the dark palette in light mode too */
-html[data-hig][data-theme=light] .hero{--bg:#05070d;--ink:#f2f4fa;--ink-soft:#b4bcd0;--ink-dim:#b4bcd0;--tint:#4fd2f2;--on-tint:#00232e;--fill:rgba(255,255,255,.16);--accent:#4fd2f2;--line:rgba(255,255,255,.14)}
-html[data-hig][data-theme=light] .hero *{--accent:#4fd2f2!important;--accent-2:#4fd2f2!important}
+html[data-hig][data-theme=light] .hero{--bg:#05070d;--ink:#f2f4fa;--ink-soft:#b4bcd0;--ink-dim:#b4bcd0;--tint:#a8bfe4;--on-tint:#14213a;--fill:rgba(255,255,255,.16);--accent:#a8bfe4;--line:rgba(255,255,255,.14)}
+html[data-hig][data-theme=light] .hero *{--accent:#a8bfe4!important;--accent-2:#a8bfe4!important}
 html[data-hig][data-theme=light] .hero--timeline .hero__pin::after{background:#fff}
 @media(min-width:1101px){[data-hig] .nav-menu__list{background:color-mix(in srgb,var(--panel) 97%,transparent)}}
 html[data-hig][data-theme=light] .equipment-media{background:#f5f5f7}
