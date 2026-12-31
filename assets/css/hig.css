@@ -106,3 +106,9 @@ html[data-hig][data-theme=light] .site-header{background:rgba(255,255,255,.88);b
 [data-hig][data-theme=light] .neuron3d__legend b:nth-child(2){color:#17693a!important}
 [data-hig][data-theme=light] .neuron3d__legend b:nth-child(3){color:#1f5fbf!important}
 @media(max-width:760px){[data-hig] .section[id]{scroll-margin-top:28px}}   /* keep the section label clear of the header */
+/* 3D model figures: shown whole and still, with a dark caption on the figure's own pale backdrop */
+.modelfig{position:relative;margin:0;overflow:hidden;border-radius:var(--radius-lg);background:#dddde3}
+.modelfig img{display:block;width:100%;height:auto}
+.modelfig--square{aspect-ratio:1}
+[data-hig] .modelfig .procstep__cap{background:none;color:#1d1d1f;padding-bottom:20px}
+[data-hig] .modelfig .procstep__cap span{color:#54545b}
