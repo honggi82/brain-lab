@@ -107,12 +107,12 @@ html[data-hig][data-theme=light] .site-header{background:rgba(255,255,255,.88);b
 [data-hig][data-theme=light] .neuron3d__legend b:nth-child(3){color:#1f5fbf!important}
 @media(max-width:760px){[data-hig] .section[id]{scroll-margin-top:28px}}   /* keep the section label clear of the header */
 /* 3D model figures: cut-out objects on a translucent panel, so the card follows the page in both themes */
-.modelfig{position:relative;margin:0;overflow:hidden;border-radius:var(--radius-lg);background:rgba(255,255,255,.09)}
-[data-theme=light] .modelfig{background:rgba(92,94,122,.17)}
+.modelfig{position:relative;margin:0;overflow:hidden;border-radius:var(--radius-lg);background:rgba(255,255,255,.29)}
+[data-theme=light] .modelfig{background:rgba(92,94,122,.37)}
 .modelfig img{display:block;width:100%;height:auto}
 [data-theme=light] .modelfig img{filter:drop-shadow(0 5px 7px rgba(45,45,70,.3))}
 .modelfig--square{aspect-ratio:1}
 .procstep.modelfig{container-type:inline-size}
 [data-hig] .modelfig .procstep__cap{background:none;color:var(--ink);padding-bottom:20px;font-size:clamp(.875rem,5.6cqi,var(--t-body))}   /* keeps the caption on one line, clear of the figure */
-[data-hig] .modelfig .procstep__cap span{color:var(--ink-soft)}
+[data-hig] .modelfig .procstep__cap span{color:color-mix(in srgb,var(--ink) 45%,var(--ink-soft))}
 @media(max-width:1180px) and (min-width:481px){[data-hig] .procgrid{grid-template-columns:repeat(2,1fr)}}
