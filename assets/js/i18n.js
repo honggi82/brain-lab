@@ -389,6 +389,8 @@
   "환영하는 예수님": "Jesus Welcoming Visitors",
   "황예진": "Hye-jin Hwang",
   "흰색 스튜디오 배경의 AI 연구 서버": "AI research server with a white studio background",
+  "흰색 배경의 RTX 5090 AI 연구 서버": "RTX 5090 AI research server on a white background",
+  "Wearable Sensing DSI-24 21채널 무선 건식 전극 EEG 헤드셋": "Wearable Sensing DSI-24 21-channel Wireless Dry Electrode EEG Headset",
   "뇌과학협동과정": "Interdisciplinary Program in Neuroscience",
   "한국지능시스템학회": "Korean Institute of Intelligent Systems (KIIS)"
 };

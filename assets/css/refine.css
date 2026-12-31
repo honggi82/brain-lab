@@ -142,6 +142,11 @@ body::after{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;op
 .card__glow{opacity:.28;filter:blur(30px)}
 .equipment-card{background:var(--panel)}
 .equipment-card:hover{border-color:transparent}
+/* sections with four items: 2 x 2 instead of 3 + 1 */
+.equipment-grid--pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.equipment-grid--pair{grid-template-columns:1fr}}
+/* give the row a definite height so object-fit:contain shows the whole photo */
+.equipment-media{grid-template-rows:minmax(0,1fr)}
 [data-theme="light"] .card,[data-theme="light"] .stat,[data-theme="light"] .post{box-shadow:var(--shadow-soft)}
 @media (prefers-reduced-motion:reduce){
   .card:hover,.stat:hover,.post:hover,.pstep:hover{transform:none}

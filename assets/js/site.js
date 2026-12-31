@@ -305,7 +305,7 @@
 
 (function loadLanguageModule() {
   var script = document.createElement('script');
-  script.src = new URL('i18n.js?v=20260910-lab-shell', document.currentScript.src).href;
+  script.src = new URL('i18n.js?v=20261231-equipment', document.currentScript.src).href;
   script.defer = true;
   document.head.appendChild(script);
 })();
