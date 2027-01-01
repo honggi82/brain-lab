@@ -7,3 +7,4 @@ desktop.ini
 assets/**/*.zip
 assets/**/*.7z
 assets/**/*.rar
+*.stackdump
